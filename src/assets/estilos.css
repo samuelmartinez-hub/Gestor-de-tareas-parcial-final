@@ -1,0 +1,89 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.contenedor {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+h1 { margin: 0; font-size: 1.6rem; color: #0f766e; }
+
+button {
+  padding: 0.5rem 1rem;
+  border: 1px solid #0f766e;
+  background: #fff;
+  color: #0f766e;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #ccfbf1; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:focus-visible, input:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+/* Contadores */
+.contadores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.contadores div {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+.contadores strong { font-size: 1.8rem; color: #0f766e; }
+.contadores span { font-size: 0.85rem; color: #64748b; }
+
+/* Filtros */
+.filtros { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.filtros button.activo { background: #0f766e; color: #fff; }
+
+/* Lista */
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.tarea {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-left: 5px solid #f59e0b;
+}
+.tarea.hecha { border-left-color: #0f766e; }
+.tarea.hecha span { text-decoration: line-through; color: #94a3b8; }
+.tarea label { display: flex; gap: 0.75rem; align-items: center; cursor: pointer; }
+.tarea input { width: 1.2rem; height: 1.2rem; }
+.tarea small { color: #64748b; white-space: nowrap; }
+
+/* Mensajes */
+.mensaje { padding: 1rem; border-radius: 8px; text-align: center; }
+.mensaje.info { background: #e0f2fe; color: #075985; }
+.mensaje.error { background: #fee2e2; color: #991b1b; }
+.mensaje.vacio { background: #fff; color: #64748b; }
+
+/* Responsive: en pantallas pequeñas la tarjeta se apila */
+@media (max-width: 500px) {
+  .tarea { flex-direction: column; align-items: flex-start; }
+  h1 { font-size: 1.3rem; }
+}
